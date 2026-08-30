@@ -1,0 +1,9 @@
+[
+  {"timestamp":"2026-08-30T18:10:00Z","source":"auth","action":"login","user":"alex","host":"vpn-01","ip":"10.0.4.23","outcome":"failure","detail":"password rejected"},
+  {"timestamp":"2026-08-30T18:10:09Z","source":"auth","action":"login","user":"alex","host":"vpn-01","ip":"10.0.4.23","outcome":"failure","detail":"password rejected"},
+  {"timestamp":"2026-08-30T18:10:17Z","source":"auth","action":"login","user":"alex","host":"vpn-01","ip":"10.0.4.23","outcome":"failure","detail":"password rejected"},
+  {"timestamp":"2026-08-30T18:11:03Z","source":"auth","action":"login","user":"alex","host":"vpn-01","ip":"10.0.4.23","outcome":"success","detail":"new country observed"},
+  {"timestamp":"2026-08-30T18:13:40Z","source":"endpoint","action":"privilege-change","user":"alex","host":"wkstn-22","ip":"10.0.8.11","outcome":"success","detail":"local admin group modified"},
+  {"timestamp":"2026-08-30T18:15:12Z","source":"dns","action":"query","user":"alex","host":"wkstn-22","ip":"10.0.8.11","outcome":"success","detail":"unusual DNS label length"},
+  {"timestamp":"2026-08-30T18:17:49Z","source":"application","action":"session-created","user":"alex","host":"app-03","ip":"10.0.8.11","outcome":"success","detail":"new session"}
+]
