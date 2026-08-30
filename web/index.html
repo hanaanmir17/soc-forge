@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SOC Forge</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
+    body { margin: 0; background: #0b1020; color: #eef2ff; }
+    main { max-width: 1100px; margin: auto; padding: 32px 20px 60px; }
+    .hero { display:flex; justify-content:space-between; gap:20px; align-items:end; margin-bottom:24px; }
+    .muted { color:#9aa4bd; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    .card { background:#141b2e; border:1px solid #26304a; border-radius:16px; padding:18px; }
+    .score { font-size:42px; font-weight:800; }
+    .timeline { margin-top:18px; display:grid; gap:10px; }
+    .event { display:grid; grid-template-columns:170px 100px 1fr; gap:14px; align-items:start; }
+    .pill { display:inline-block; padding:4px 8px; border-radius:999px; background:#202b47; font-size:12px; }
+    h1,h2,p { margin-top:0; }
+  </style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div><p class="muted">LOCAL INCIDENT WORKSPACE</p><h1>SOC Forge</h1><p class="muted">Readable correlation, not mystery scoring.</p></div>
+    <span id="severity" class="pill">loading</span>
+  </section>
+  <section class="grid">
+    <article class="card"><p class="muted">Risk score</p><div id="score" class="score">—</div></article>
+    <article class="card"><p class="muted">Events</p><div id="events" class="score">—</div></article>
+    <article class="card"><p class="muted">Hosts involved</p><div id="hosts" class="score">—</div></article>
+  </section>
+  <section class="card" style="margin-top:14px"><h2>Why it was scored</h2><div id="reasons"></div></section>
+  <section class="card" style="margin-top:14px"><h2>Timeline</h2><div id="timeline" class="timeline"></div></section>
+</main>
+<script>
+(async () => {
+  const report = await fetch('/api/report').then(r => r.json());
+  document.querySelector('#score').textContent = report.score;
+  document.querySelector('#events').textContent = report.event_count;
+  document.querySelector('#hosts').textContent = report.hosts.length;
+  document.querySelector('#severity').textContent = report.severity.toUpperCase();
+  document.querySelector('#reasons').innerHTML = report.reasons.length
+    ? `<ul>${report.reasons.map(r => `<li>${r}</li>`).join('')}</ul>`
+    : '<p class="muted">No correlation rules fired.</p>';
+  document.querySelector('#timeline').innerHTML = report.timeline.map(e => `
+    <div class="event">
+      <span class="muted">${e.timestamp}</span>
+      <span class="pill">${e.source}</span>
+      <div><strong>${e.action}</strong> — ${e.user || 'unknown user'} @ ${e.host || 'unknown host'}<br><span class="muted">${e.detail || ''}</span></div>
+    </div>`).join('');
+})().catch(err => document.querySelector('main').innerHTML += `<p>${err}</p>`);
+</script>
+</body>
+</html>
