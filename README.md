@@ -28,6 +28,12 @@ To print the investigation directly in your terminal:
 python soc_forge.py --events sample_events.json
 ```
 
+## Test
+
+```bash
+python -m unittest discover -s tests
+```
+
 ## Detection logic
 
 SOC Forge currently raises the score for patterns such as repeated authentication failures followed by success, suspicious DNS labels, privileged actions and events affecting multiple hosts. The rules are intentionally readable so they can be audited and changed.

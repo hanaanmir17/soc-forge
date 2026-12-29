@@ -43,7 +43,7 @@ def score_events(events: List[Event]) -> Dict[str, Any]:
     score = 0
     reasons: List[str] = []
     failed_by_user = defaultdict(int)
-    successful_users = set()
+    success_after_failure = set()
     hosts = set()
 
     for event in events:
@@ -56,7 +56,9 @@ def score_events(events: List[Event]) -> Dict[str, Any]:
         if "login" in action and outcome == "failure" and event.user:
             failed_by_user[event.user] += 1
         if "login" in action and outcome == "success" and event.user:
-            successful_users.add(event.user)
+            # Events are in time order, so any failure counted so far came first.
+            if failed_by_user.get(event.user):
+                success_after_failure.add(event.user)
         if "privilege" in action or "admin" in action:
             score += 20
             reasons.append(f"privileged activity: {event.action}")
@@ -68,7 +70,7 @@ def score_events(events: List[Event]) -> Dict[str, Any]:
         if failures >= 3:
             score += 15
             reasons.append(f"{failures} failed logins for {user}")
-        if failures and user in successful_users:
+        if user in success_after_failure:
             score += 25
             reasons.append(f"failed logins followed by success for {user}")
 
